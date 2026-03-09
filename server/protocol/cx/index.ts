@@ -193,14 +193,22 @@ export class Cx {
     根据 aid 获取活动详情
   */
   async getActivityDetail(activeId: string | number) {
-    const { body: data } = await this.http.get<CX.ActivityDetail>('https://mobilelearn.chaoxing.com/newsign/signDetail', {
-      searchParams: {
-        activePrimaryId: activeId,
-        type: 1,
-      },
-    })
+    try {
+      const { body: data } = await this.http.get<CX.ActivityDetail>('https://mobilelearn.chaoxing.com/newsign/signDetail', {
+        searchParams: {
+          activePrimaryId: activeId,
+          type: 1,
+        },
+      })
 
-    return data
+      return data
+    }
+    catch (error: any) {
+      const statusCode = error?.response?.statusCode
+      const message = error?.response?.body || error?.message
+      console.error('[cx] getActivityDetail failed', { activeId, statusCode, message })
+      return null
+    }
   }
 
   /*
@@ -439,6 +447,14 @@ export class Cx {
     for await (const a of signActivityList) {
       if (a.type === ActivityTypeEnum.Sign) {
         const activity = await this.getActivityDetail(a.id)
+        if (!activity) {
+          signResults.push({
+            activity: a as unknown as CX.ActivityItem & CX.Course,
+            signType: a.otherId,
+            result: '获取签到详情失败',
+          })
+          continue
+        }
         const result = await this.handleSign(course, activity)
 
         console.log(`课程: ${course.name} 签到结果: ${result}`)
@@ -484,6 +500,14 @@ export class Cx {
     for await (const a of signActivityList) {
       if (a.type === ActivityTypeEnum.Sign) {
         const activity = await this.getActivityDetail(a.id)
+        if (!activity) {
+          signResults.push({
+            activity: a as unknown as CX.ActivityItem & CX.Course,
+            signType: a.otherId,
+            result: '获取签到详情失败',
+          })
+          continue
+        }
         const result = await this.handleSign(a.course, activity, setting)
 
         // 如果已签到过, 则不返回

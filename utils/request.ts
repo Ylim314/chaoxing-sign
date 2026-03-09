@@ -1,8 +1,6 @@
-import { createDiscreteApi } from 'naive-ui'
+import { getMessageApi } from '~/utils/message'
 
-const { message } = createDiscreteApi(
-  ['message'],
-)
+const message = getMessageApi()
 
 export function getHeaders(defaultHeaders = {}) {
   return {

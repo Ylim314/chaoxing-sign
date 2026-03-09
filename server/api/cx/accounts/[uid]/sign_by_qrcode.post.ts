@@ -2,7 +2,7 @@ import { ActivityStatusEnum, ActivityTypeEnum, SignMode } from '~/constants/cx'
 
 interface Body {
   uid: string
-  courseId: numebr
+  courseId?: string | number
   activityId: number
   enc: string
   code: string
@@ -24,9 +24,10 @@ export default defineEventHandler(async (event) => {
     })
   }
 
+  const resolvedCourseId = String(courseId || activity.courseId || code || '')
   const course = {
     classId: activity.clazzId,
-    courseId,
+    courseId: resolvedCourseId,
   }
   activity.code = code
   activity.enc = enc

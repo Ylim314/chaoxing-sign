@@ -17,17 +17,31 @@ export interface OpenOptions {
 
 const previousGlobalThis = { ...globalThis }
 
+function setGlobalValue<T = any>(key: string, value: T) {
+  try {
+    ;(globalThis as any)[key] = value
+  }
+  catch {
+    Object.defineProperty(globalThis, key, {
+      value,
+      configurable: true,
+      writable: true,
+      enumerable: true,
+    })
+  }
+}
+
 export async function createIMConnection() {
   const { window } = new JSDOM('', { url: 'https://im.chaoxing.com/webim/me' })
 
-  global.window = window as unknown as typeof global.window
-  global.navigator = window.navigator
-  global.document = window.document
-  global.WebSocket = WebSocket as unknown as typeof global.WebSocket
-  global.Image = window.Image
-  global.history = window.history
-  global.SVGElement = window.SVGElement
-  global.XMLHttpRequest = window.XMLHttpRequest
+  setGlobalValue('window', window as unknown as typeof global.window)
+  setGlobalValue('navigator', window.navigator)
+  setGlobalValue('document', window.document)
+  setGlobalValue('WebSocket', WebSocket as unknown as typeof global.WebSocket)
+  setGlobalValue('Image', window.Image)
+  setGlobalValue('history', window.history)
+  setGlobalValue('SVGElement', window.SVGElement)
+  setGlobalValue('XMLHttpRequest', window.XMLHttpRequest)
 
   const Easemob = await import('easemob-websdk').then(lib => lib.default || lib) as any
 
@@ -42,7 +56,7 @@ export async function createIMConnection() {
     autoReconnectNumMax: 2,
   })
 
-  global.document = previousGlobalThis.document
+  setGlobalValue('document', previousGlobalThis.document)
 
   return conn
 }

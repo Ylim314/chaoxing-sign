@@ -1,8 +1,8 @@
 import { skipHydrate } from 'pinia'
-import { createDiscreteApi } from 'naive-ui'
 import { signTypeMap } from '~/constants/cx'
 import type { Body as LoginForm } from '~/server/api/cx/login.post'
 import type { Account, Activity, Course, Setting } from '~/types/account'
+import { getMessageApi } from '~/utils/message'
 
 export const useAccountStore = defineStore('account', () => {
   const accounts = ref<Account[]>([])
@@ -10,7 +10,7 @@ export const useAccountStore = defineStore('account', () => {
   const selectAccounts = computed(() => accounts.value.filter(a => a.selected === true))
 
   const loading = ref(false)
-  const { message: ms } = createDiscreteApi(['message'])
+  const ms = getMessageApi()
 
   const { log } = useLogStore()
 
@@ -173,7 +173,7 @@ export const useAccountStore = defineStore('account', () => {
   /*
     二维码签到
   */
-  async function signByQrCode(uid: string, link: string, courseId: string) {
+  async function signByQrCode(uid: string, link: string, courseId?: string) {
     // 提取 activityId 和 enc
     // https://mobilelearn.chaoxing.com/widget/sign/e?id=8000063022220&c=529773&enc=A5BC081D895B41540E129437F6B4180F&DB_STRATEGY=PRIMARY_KEY&STRATEGY_PARA=id
 

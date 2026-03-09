@@ -1,12 +1,12 @@
 <script setup lang='ts'>
-import { createDiscreteApi } from 'naive-ui'
 import type { FormInst, FormItemRule, FormRules } from 'naive-ui/lib/form'
+import { getMessageApi } from '~/utils/message'
 
 const emit = defineEmits<{
   (e: 'success'): void
 }>()
 
-const { message: ms } = createDiscreteApi(['message'])
+const ms = getMessageApi()
 const { signIn } = useAuth()
 
 const loading = ref(false)

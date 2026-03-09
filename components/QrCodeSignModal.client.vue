@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useQRCode } from '@vueuse/integrations/useQRCode'
 import { QrcodeCapture, QrcodeDropZone, QrcodeStream } from 'vue-qrcode-reader'
+import { getMessageApi } from '~/utils/message'
 
 export interface DetectedBarcode {
   boundingBox: BoundingBox
@@ -31,7 +32,7 @@ const emit = defineEmits<{
   (e: 'success', text: string): void
 }>()
 
-const ms = useMessage()
+const ms = getMessageApi()
 const text = ref('')
 const qrcode = useQRCode(text, {
   errorCorrectionLevel: 'H',

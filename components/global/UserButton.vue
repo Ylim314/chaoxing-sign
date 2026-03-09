@@ -1,9 +1,11 @@
 <script  setup lang="ts">
+import { getMessageApi } from '~/utils/message'
+
 const { status, data, signOut } = useAuth()
 const router = useRouter()
 
 const showModal = ref(false)
-const ms = useMessage()
+const ms = getMessageApi()
 const user = computed(() => data.value?.user)
 
 const options = [

@@ -56,10 +56,10 @@ useHead({
     :locale="zhCN" :date-locale="dateZhCN"
     :theme="theme"
     :theme-overrides="themeOverrides"
-    :inline-theme-disabled="true"
+    :inline-theme-disabled="false"
+    cls-prefix="n"
   >
     <n-global-style />
-    <VitePwaManifest />
     <NuxtLoadingIndicator />
 
     <n-message-provider keep-alive-on-hover>

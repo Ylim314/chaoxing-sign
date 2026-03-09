@@ -26,11 +26,13 @@ export default defineNuxtConfig({
     pageTransition: { name: 'page', mode: 'out-in' },
     layoutTransition: { name: 'layout', mode: 'out-in' },
   },
+
   runtimeConfig: {
     im: {
       initConnect: false,
     },
   },
+
   modules: [
     '@vueuse/nuxt',
     '@unocss/nuxt',
@@ -43,14 +45,15 @@ export default defineNuxtConfig({
     '@sidebase/nuxt-auth',
     '@huntersofbook/naive-ui-nuxt',
     '@nuxt/icon',
-    '@nuxt/devtools',
   ],
+
   imports: {
     dirs: [
       'composables/**/*',
       'stores/**/*',
     ],
   },
+
   components: [
     {
       path: '~/components/global',
@@ -61,16 +64,20 @@ export default defineNuxtConfig({
       extensions: ['vue'],
     },
   ],
+
   colorMode: {
     classSuffix: '',
   },
+
   unocss: {
     uno: true,
     icons: true,
     attributify: true,
     preflight: false,
   },
+
   css: ['~/assets/css/main.css'],
+
   content: {
     highlight: {
       theme: {
@@ -80,6 +87,7 @@ export default defineNuxtConfig({
       },
     },
   },
+
   routeRules: {
     '/help': { static: true },
     '/api/**': { cors: true },
@@ -90,24 +98,31 @@ export default defineNuxtConfig({
       },
     },
   },
+
   auth: {
     isEnabled: true,
     globalAppMiddleware: {
       isEnabled: true,
     }
   },
+
   build: {
     transpile: ['punycode'],
   },
+
   typescript: {
     shim: false,
   },
+
   experimental: {
     renderJsonPayloads: true,
     asyncContext: true,
   },
+
   devtools: {
-    enabled: true,
+    enabled: false,
     vscode: {},
   },
+
+  compatibilityDate: '2026-03-08',
 })

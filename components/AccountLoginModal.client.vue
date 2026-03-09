@@ -1,13 +1,28 @@
 <script setup lang="ts">
 import type { FormInst, FormItemRule, FormRules } from 'naive-ui'
+import { getMessageApi } from '~/utils/message'
+
+const props = defineProps<{
+  show: boolean
+}>()
 
 const emit = defineEmits< {
+  (e: 'update:show', show: boolean): void
   (e: 'success'): void
 }>()
 
-const ms = useMessage()
+const ms = getMessageApi()
 const accountStore = useAccountStore()
 const loading = ref(false)
+
+const show = computed({
+  get() {
+    return props.show
+  },
+  set(show: boolean) {
+    emit('update:show', show)
+  },
+})
 
 const formRef = ref<FormInst | null>(null)
 const form = reactive({
@@ -51,6 +66,7 @@ async function addAccount() {
     if (!data)
       return
 
+    show.value = false
     emit('success')
   }
   catch (error) {
@@ -64,6 +80,7 @@ async function addAccount() {
 
 <template>
   <n-modal
+    v-model:show="show"
     :mask-closable="true"
     preset="card"
     size="large"

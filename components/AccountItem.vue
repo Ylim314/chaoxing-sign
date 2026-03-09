@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useDateFormat } from '@vueuse/core'
 import { SignTypeEnum } from '~/constants/cx'
+import { getMessageApi } from '~/utils/message'
 
 const props = defineProps<{
   uid: string
@@ -11,7 +12,7 @@ const props = defineProps<{
   lastLoginTime: string
 }>()
 
-const ms = useMessage()
+const ms = getMessageApi()
 const accountStore = useAccountStore()
 
 const loading = ref(false)
@@ -72,7 +73,8 @@ async function handleLogout() {
 }
 
 async function handleQrCodeSignSuccess(result: string) {
-  await accountStore.signByQrCode(props.uid, result, doingActivity.value!.course.courseId!)
+  const courseId = doingActivity.value?.course?.courseId
+  await accountStore.signByQrCode(props.uid, result, courseId)
 }
 
 async function handleCodeOrGestureSignSuccess(result: string) {

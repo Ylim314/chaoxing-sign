@@ -1,9 +1,10 @@
-import { type MessageOptions, createDiscreteApi } from 'naive-ui'
+import { type MessageOptions } from 'naive-ui'
+import { getMessageApi } from '~/utils/message'
 
 export const useLogStore = defineStore('log', () => {
   const logList = useLocalStorage<string[]>('log', []) // reactive<string[]>([])
   const showLog = ref(true)
-  const { message: ms } = createDiscreteApi(['message'])
+  const ms = getMessageApi()
 
   function log(content: string, options: MessageOptions) {
     const formatted = useDateFormat(useNow(), 'HH:mm:ss').value

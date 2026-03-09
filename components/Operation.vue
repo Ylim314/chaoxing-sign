@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { SignTypeEnum } from '~/constants/cx'
+import { getMessageApi } from '~/utils/message'
 
 const accountStore = useAccountStore()
 const logStore = useLogStore()
-const ms = useMessage()
+const ms = getMessageApi()
 
 const accounts = toRef(accountStore, 'accounts')
 const selectAccounts = toRef(accountStore, 'selectAccounts')
